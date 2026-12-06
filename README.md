@@ -1,4 +1,4 @@
-# 🌱 silabaileys (@silatech/baileys)
+# 🌱 SILA-BAILEYS (@silatech/baileys)
 
 [![Logo](https://files.catbox.moe/c5s9g0.jpg)](https://www.npmjs.com/package/@silatech/baileys)
 
@@ -10,6 +10,9 @@
    </a>
    <a href="https://www.npmjs.com/package/@silatech/baileys">
       <img src="https://img.shields.io/npm/dm/@silatech/baileys?style=for-the-badge&logo=npm"/>
+   </a>
+   <a href="https://github.com/siladata2/bailey">
+      <img src="https://img.shields.io/github/stars/siladata2/bailey?style=for-the-badge&logo=github"/>
    </a>
    <a href="LICENSE">
       <img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge"/>
@@ -32,268 +35,11 @@
 >
 > **Forking is completely acceptable. Removing attribution, contributor credits, or modification history is not.**
 >
-> **Read [NOTICE.md](https://://github.com/blob/main/NOTICE.md) for important attribution requirements and future maintenance plans.**
+> **Read [NOTICE.md](https://github.com/siladata2/bailey/blob/main/NOTICE.md) for important attribution requirements and future maintenance plans.**
 >
 > Thank you. 🤍
 
-# @silatech/baileys
-
-Custom lightweight & high-performance WhatsApp Web API library (Baileys v7) modified by **Sila Tech**, dilengkapi modul **Addons** siap pakai untuk kebutuhan bot modern & bisnis.
-
----
-
-## ✨ Fitur Tambahan (`lib/Addons/`)
-
-- **Buttons Business (`buttons-business.js`)** — Quick Reply, CTA URL, Copy Code, Single Select (List Menu), Request Location (`send_location`), Product Header, & Catalog Toko.
-- **Limited Time Offer (`promo`)** — Label promosi dengan countdown timer otomatis (`3h` = hari, `1m` = menit, `10d` = detik) + tombol salin kode promo.
-- **Carousel (`sendCarousel`)** — Kartu geser samping interaktif dengan gambar dan tombol di setiap kartu.
-- **Media Album (`album-media.js`)** — Kirim 2 hingga 10 foto/video sekaligus dalam 1 kotak album rapi.
-- **AI Rich Message (`Airich.js`)** — Kirim Tabel, Code Block dengan syntax highlight, rumus LaTeX, serta auto-parser Markdown AI.
-- **Lightweight & Fast** — Tanpa beban dependency berat (`sharp`/`jimp`), support full LID v7 & SQLite Auth State.
-- **DAN LAIN-LAIN**
----
-
-## 📦 Instalasi
-
-```bash
-npm install @silatech/baileys
-```
-
----
-
-## 🚀 Contoh Penggunaan Fitur
-
-### 1. Koneksi Dasar
-```javascript
-import makeWASocket, { useMultiFileAuthState } from '@silatech/baileys';
-
-const { state, saveCreds } = await useMultiFileAuthState('session');
-const sock = makeWASocket({
-    auth: state,
-    browser: ['SILA MD', 'Chrome', '1.0.0']
-});
-
-sock.ev.on('creds.update', saveCreds);
-```
-
-### 2. Tombol Lengkap, Promo Timer & Lokasi (`sendButton`)
-```javascript
-await sock.sendButton(m.chat, {
-    title: "Judul di sini",
-    text: "Isi pesan di sini",
-    footer: "Footer di sini",
-    image: { url: "https://link-gambar.jpg" }, // opsional: image / video / document
-    promo: {
-        text: "Label promo di sini",
-        code: "KODEPROMO",
-        time: "3h" // 3h = hari, 1m = menit, 10d = detik
-    },
-    buttons: [
-        { text: "Tombol Biasa", id: ".menu" },
-        { text: "Salin Kode", copy: "TEKS_COPY" },
-        { text: "Buka Link", url: "https://github.com" },
-        { text: "Katalog Toko", catalog: "6281234567890" },
-        { text: "Kirim Lokasi", location: true }
-    ]
-}, { quoted: m });
-```
-
-### 3. List Menu ke Bawah (`sendButton` + `sections`)
-```javascript
-await sock.sendButton(m.chat, {
-    text: "Isi pesan di sini",
-    footer: "Footer di sini",
-    buttonText: "Teks tombol list",
-    sections: [{
-        title: "Judul kategori",
-        rows: [
-            { title: "Pilihan 1", description: "Keterangan 1", id: ".cmd1" },
-            { title: "Pilihan 2", description: "Keterangan 2", id: ".cmd2" }
-        ]
-    }]
-}, { quoted: m });
-```
-
-### 4. Kartu Geser / Carousel (`sendCarousel`)
-```javascript
-await sock.sendCarousel(m.chat, {
-    text: "Judul utama di sini",
-    footer: "Footer di sini",
-    cards: [
-        {
-            title: "Judul kartu 1",
-            body: "Isi kartu 1",
-            image: { url: "https://link-gambar1.jpg" },
-            buttons: [{ text: "Tombol 1", id: ".beli1" }]
-        },
-        {
-            title: "Judul kartu 2",
-            body: "Isi kartu 2",
-            image: { url: "https://link-gambar2.jpg" },
-            buttons: [{ text: "Link 2", url: "https://github.com" }]
-        }
-    ]
-}, { quoted: m });
-```
-
-### 5. Katalog Toko Cepat (`sendCatalog`)
-```javascript
-await sock.sendCatalog(m.chat, {
-    title: "Judul katalog",
-    text: "Isi pesan katalog",
-    phone: "6281234567890",
-    image: { url: "https://link-banner.jpg" }
-}, { quoted: m });
-```
-
-### 6. Album Foto & Video (`sendAlbum`)
-```javascript
-await sock.sendAlbum(m.chat, [
-    { image: { url: "https://link-foto1.jpg" } },
-    { image: { url: "https://link-foto2.jpg" } },
-    { video: { url: "https://link-video1.mp4" } }
-], {
-    caption: "Caption album di sini",
-    quoted: m
-});
-```
-
-### 7. AI Rich Message — Tabel, Code Block & LaTeX (`sendRichMessage`)
-```javascript
-await sock.sendRichMessage(m.chat, {
-    blocks: [
-        { type: "text", text: "Teks biasa di sini" },
-        {
-            type: "table",
-            title: "Judul tabel",
-            headers: ["Kolom 1", "Kolom 2"],
-            rows: [
-                ["Isi baris 1A", "Isi baris 1B"],
-                ["Isi baris 2A", "Isi baris 2B"]
-            ]
-        },
-        { type: "code", language: "javascript", code: "console.log('Kode di sini');" },
-        { type: "latex", expression: "E = mc^2" }
-    ]
-}, { quoted: m });
-```
-
-### 8. Group & Status Tools (`mentionAll`, `scheduleMessage`, `sendStatusMention`)
-```javascript
-// Hidetag semua member grup
-await sock.mentionAll(m.chat, "Pengumuman di sini!");
-
-// Pesan terjadwal (3h = hari, 1m = menit, 10d = detik)
-const jadwal = sock.scheduleMessage(m.chat, { text: "Pesan tunda di sini" }, "5m");
-
-// Tag grup di Story WA
-await sock.sendStatusMention([m.chat], {
-    image: { url: "https://link-gambar.jpg" },
-    caption: "Caption story di sini"
-});
-```
-
-### 9. Kirim Paket Stiker (`sendStickerPack`)
-```javascript
-await sock.sendStickerPack(m.chat, {
-    name: "Nama Pack di sini",
-    publisher: "Sila Tech",
-    description: "Deskripsi pack di sini",
-    stickers: [
-        { url: "https://link-stiker1.webp" },
-        { url: "https://link-stiker2.webp" },
-        { url: "https://link-stiker3.webp" }
-    ]
-}, { quoted: m });
-```
-### 10. VoIP Call (`initiateCall`, `endCall`)
-```javascript
-// Mulai panggilan suara (isVideo: true buat video call)
-const call = await sock.initiateCall(m.sender, { isVideo: false });
-
-// Tutup panggilan setelah 10 detik
-setTimeout(() => call.end(), 10000);
-```
-
-### 11. Anti-Delete Otomatis (`enableAntiDelete`)
-```javascript
-// Pasang sekali setelah koneksi terbuka (auto kirim ulang pesan yang dihapus)
-sock.enableAntiDelete({
-    forwardTo: null // null = kirim ke chat asal, atau isi "6281234567890@s.whatsapp.net"
-});
-```
-
-### 12. Polling, Event Grup & Kontak (`sendPoll`, `sendEvent`, `sendContactCard`)
-```javascript
-// Polling / Voting
-await sock.sendPoll(m.chat, {
-    name: "Pertanyaan polling di sini",
-    values: ["Pilihan 1", "Pilihan 2", "Pilihan 3"],
-    selectableCount: 1
-});
-
-// Undangan Acara / Event Grup
-await sock.sendEvent(m.chat, {
-    name: "Nama acara di sini",
-    description: "Keterangan acara di sini",
-    locationName: "Lokasi di sini"
-});
-
-// Kartu Kontak
-await sock.sendContactCard(m.chat, [
-    { name: "Admin Sila Tech", number: "6281234567890", org: "Sila Tech" }
-]);
-```
-### 13. Media & Sticker Converter (`sendImageAsSticker`, `sendVideoAsSticker`, `downloadMedia`)
-```javascript
-// Download media dari pesan yang di-reply jadi Buffer
-const buffer = await sock.downloadMedia(m.quoted || m);
-
-// Kirim foto langsung jadi stiker
-await sock.sendImageAsSticker(m.chat, buffer, { quoted: m });
-
-// Kirim video/GIF langsung jadi stiker bergerak
-await sock.sendVideoAsSticker(m.chat, buffer, { quoted: m });
-```
-### 14. Auto Typing & Anti-Call (`autoTyping`, `antiCall`)
-```javascript
-const sock = makeWASocket({
-    auth: state,
-    autoTyping: { enabled: true, durationMs: 1500, autoRead: true }, // otomatis muncul "sedang mengetik..."
-    antiCall: { enabled: true, autoBlock: false } // otomatis tolak telepon masuk
-});
-
-// Atau panggil manual lewat socket:
-// sock.enableAutoTyping({ durationMs: 1200, autoRead: false });
-// sock.enableAntiCall({ autoBlock: true });
-```
----
-
-## 📊 Perbandingan Fitur (@silatech/baileys vs Baileys Lain)
-
-| Fitur / Kemampuan                    | `@silatech/baileys` | `@whiskeysockets/baileys` | `@innovatorssoft/baileys` | `ourin-baileys` |
-| :--- | :---: | :---: | :---: | :---: |
-| **Interactive Buttons (Reply, URL, Copy, List)**                 | ✅ | ❌ | ✅ | ✅ |
-| **Promo Timer (`limited_time_offer` — `3h`/`1m`/`10d`)**         | ✅ | ❌ | ✅ | ✅ |
-| **Catalog & Product Card (`sendCatalog`)**                       | ✅ | ❌ | ✅ | ✅ |
-| **Request Location (`send_location`)**                           | ✅ | ❌ | ✅ | ✅ |
-| **Carousel / Kartu Geser (`sendCarousel`)**                      | ✅ | ❌ | ✅ | ✅ |
-| **Media Album Foto & Video (`sendAlbum`)**                       | ✅ | ❌ | ✅ | ✅ |
-| **AI Rich Message — Tabel, Code & LaTeX (`sendRichMessage`)**    | ✅ | ❌ | ✅ | ✅ |
-| **VoIP Call + WebRTC Opus Stream (`initiateCall`)**              | ✅ | ❌ | ✅ | ✅ |
-| **Anti-Delete Cache & Auto-Restore (`enableAntiDelete`)**        | ✅ | ❌ | ✅ | ❌ |
-| **Auto Typing & Auto Read (`autoTyping`)**                       | ✅ | ❌ | ✅ | ❌ |
-| **Auto Anti-Call & Auto Block (`antiCall`)**                     | ✅ | ❌ | ❌ | ❌ |
-| **Message Scheduler (`scheduleMessage`)**                        | ✅ | ❌ | ✅ | ❌ |
-| **Hidetag Member Grup + Full LID (`mentionAll`)**                | ✅ | ❌ | ❌ | ❌ |
-| **Status Mention / Tag Grup di Story (`sendStatusMention`)**     | ✅ | ❌ | ❌ | ✅ |
-| **Sticker Pack 3–30 Stiker (`sendStickerPack`)**                 | ✅ | ❌ | ❌ | ❌ |
-| **Auto Sticker Converter & Downloader (`sendImageAsSticker`)**   | ✅ | ❌ | ❌ | ❌ |
-| **Polling, Event Grup & Kartu Kontak (`sendPoll`, `sendEvent`)** | ✅ | ⚠️ (Poll only) | ⚠️ (Poll only) | ⚠️ (Poll only) |
-| **Custom Pairing Code 8 Karakter**                               | ✅ | ✅ | ✅ | ✅ |
-| **In-Memory Store JSON (`makeInMemoryStore` / `BufferJSON`)**    | ✅ | ❌ *(Dihapus di v7)* | ⚠️ | ⚠️ |
-| **SQLite Auth State & Newsletter Media Upload**                  | ✅ | ❌ | ❌ | ⚠️ |
-
+☕ For donation: SILA Tech
 
 ### 📋 Table of Contents
 - [📋 Table of Contents](#-table-of-contents)
@@ -428,7 +174,7 @@ Choose one of the following methods to install `@silatech/baileys`.
 
 # GitHub
 "dependencies": {
-   "@silatech/baileys": "github:@silatech/baileys"
+   "@silatech/baileys": "github:siladata2/bailey"
 }
 ```
 
@@ -439,7 +185,7 @@ Choose one of the following methods to install `@silatech/baileys`.
 npm i @silatech/baileys@latest
 
 # GitHub
-npm i github:@silatech/baileys
+npm i github:siladata2/bailey
 ```
 
 - 🔗 Peer Dependencies
@@ -746,14 +492,14 @@ sock.sendMessage(jid, {
 ```javascript
 const vcard = 'BEGIN:VCARD\n'
             + 'VERSION:3.0\n'
-            + 'FN:Sila Tech\n'
+            + 'FN:Lia Wynn\n'
             + 'ORG:Waitress;\n'
             + 'TEL;type=CELL;type=VOICE;waid=628123456789:+62 8123 4567 89\n'
             + 'END:VCARD'
 
 sock.sendMessage(jid, {
    contacts: {
-      displayName: 'Sila Tech',
+      displayName: 'Lia Wynn',
       contacts: [
          { vcard }
       ]
@@ -1223,7 +969,7 @@ sock.sendMessage(jid, {
       }
    }],
    name: '📦 My Sticker Pack',
-   publisher: '🌟 Sila Tech',
+   publisher: '🌟 Lia Wynn',
    description: '@silatech/baileys'
 }, {
    quoted: message
@@ -2293,9 +2039,9 @@ sock.ev.on('settings.update', (update) => {})
 
 ### 🚀 Try the Bot
 
-A WhatsApp bot built with silabaileys.
+A Simple WhatsApp Bot Built with Zapo.
 
-👉🏻 **SILA MD** by Sila Tech — https://silatech.site
+👉🏻 SILA Tech – silatech22@gmail.com
 
 A toolkit for building WhatsApp bots with Zapo.
 
@@ -2316,9 +2062,10 @@ Full credit is attributed to the original maintainers and contributors of Bailey
 
 <!-- Please do not replace my name with yours. It's disrespectful. -->
 
-This fork includes additional enhancements and modifications by [Lia Wynn](https://github.com/VSxID)
-
-Rebranded as **silabaileys** (`@silatech/baileys`) and maintained by **Sila Tech** for the **SILA MD** project.
+Enhanced & maintained by SILA Tech — original enhancements by [Lia Wynn](https://github.com/itsliaaa)
 
 > [!CAUTION]
 > ⚠️ **Modification, removal, or misrepresentation of these credits is strictly prohibited. Any redistribution or fork must preserve this section in its original form without exception.**
+---
+**SILA-BAILEYS** — maintained by **SILA Tech** (silatech22@gmail.com | +255789661031).
+Based on the Baileys project (WhiskeySockets) and its forks — thank you to the original authors.
